@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamChecker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <div class="header-info">
+      <div class="site-name" id="siteName">Loading...</div>
+      <div class="site-url" id="siteUrl"></div>
+    </div>
+  </div>
+
+  <div class="score-section" id="scoreSection">
+    <div class="loading-spinner" id="loadingSpinner">
+      <div class="spinner"></div>
+      <div class="loading-text">Analyzing site...</div>
+    </div>
+    <div class="score-content" id="scoreContent" style="display:none;">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 100 100" width="80" height="80" style="transform:rotate(-90deg)">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+          <circle id="scoreArc" cx="50" cy="50" r="38" fill="none" stroke="#10b981" stroke-width="8"
+            stroke-dasharray="0 239" stroke-linecap="round"/>
+        </svg>
+        <div class="ring-center">
+          <span class="score-num" id="scoreNum">—</span>
+          <span class="score-denom">/100</span>
+        </div>
+      </div>
+      <div class="score-label" id="scoreLabel"></div>
+      <div class="score-summary" id="scoreSummary"></div>
+    </div>
+  </div>
+
+  <div class="factors" id="factorsList"></div>
+
+  <div class="actions">
+    <button class="btn-primary" id="btnFullReport">Full report</button>
+    <button class="btn-secondary" id="btnReport">Report scam</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

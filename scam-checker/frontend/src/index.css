@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.18), transparent 24%),
+    radial-gradient(circle at 82% 18%, rgba(34, 197, 94, 0.14), transparent 22%),
+    radial-gradient(circle at 50% 110%, rgba(59, 130, 246, 0.12), transparent 28%),
+    linear-gradient(180deg, #090909 0%, #10131a 46%, #07070a 100%);
+  color: #fff;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.app-shell__glow {
+  position: fixed;
+  top: 0;
+  width: 40vw;
+  height: 40vw;
+  pointer-events: none;
+  filter: blur(72px);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.app-shell__glow--left {
+  left: -16vw;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.app-shell__glow--right {
+  right: -16vw;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at center, black 28%, transparent 92%);
+  opacity: 0.18;
+  z-index: 0;
+}
+
+.app-shell > *:not(.app-shell__glow) {
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease forwards;
+}
+
+.animate-spin-ring {
+  animation: spin 1s linear infinite;
+}

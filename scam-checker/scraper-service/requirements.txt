@@ -1,0 +1,5 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+instaloader==4.13.2
+snscrape==0.7.0.20230622
+python-dotenv==1.2.2
